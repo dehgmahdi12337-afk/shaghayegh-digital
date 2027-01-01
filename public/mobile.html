@@ -798,6 +798,12 @@ body{background:#eef0f2}body:before{content:none}
   </section>
   <div class="footer">چاپ دیجیتال شقایق · تفت، یزد</div>
 </main>
+<nav class="sg-bottom-nav" aria-label="دسترسی سریع">
+  <a href="#content" aria-label="خانه"><span>⌂</span><small>خانه</small></a>
+  <a href="#services-section" aria-label="خدمات"><span>✳</span><small>خدمات</small></a>
+  <a href="#social" aria-label="شبکه‌های اجتماعی"><span>◎</span><small>شبکه‌ها</small></a>
+  <a href="#location" aria-label="موقعیت"><span>⌖</span><small>موقعیت</small></a>
+</nav>
 <div class="dock" id="dock" hidden><button type="button" class="send-file-trigger" id="sendFileToggle" aria-expanded="false" aria-controls="sendFilePanel"><img class="send-plane-icon" src="/assets/img/icon-send.svg" width="112" height="112" alt="" aria-hidden="true"><span>ارسال فایل</span></button><a class="secondary" href="#location"><svg class="location-vector" viewBox="0 0 48 48" role="img" aria-label="موقعیت مکانی" xmlns="http://www.w3.org/2000/svg"><path d="M24 43s15-14.2 15-25A15 15 0 1 0 9 18c0 10.8 15 25 15 25Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="18" r="5.2" fill="none" stroke="currentColor" stroke-width="3.2"/></svg> مسیریابی</a><button type="button" class="save" id="cardOpen" aria-haspopup="dialog">شماره کارت</button></div>
 <div class="send-file-panel" id="sendFilePanel" aria-hidden="true" aria-label="انتخاب پیام‌رسان برای ارسال فایل">
   <div class="send-file-panel-head"><span class="send-file-mark" aria-hidden="true">✦</span><span><b>ارسال فایل</b><small>پیام‌رسان موردنظرت را انتخاب کن</small></span><button type="button" id="sendFileClose" aria-label="بستن پنجره">×</button></div>
@@ -1303,5 +1309,32 @@ main.ready .hero.sg .sg-t svg tspan { animation-play-state: running; }
  if(!start()){const o=new MutationObserver(()=>{if(start())o.disconnect();});o.observe(dock,{attributes:true,attributeFilter:['hidden']});}
 })();
 </script>
+
+<style>
+/* Shaghayegh visual refresh — mobile */
+.p1{--ink:#263c3b;--muted:#71817e;--blue:#18aeb1;--deep:#087f83;--sky:#e9f5ef;--orange:#ff895e;--shadow:0 12px 30px rgba(36,82,72,.09)}
+.p1, .p1 body{background:#fbfaf6;color:var(--ink)}
+.p1 main{max-width:780px;padding:14px 14px 190px}
+.p1 .topline{margin-bottom:12px}
+.p1 .pill{background:#fff;color:#087f83;box-shadow:0 4px 14px rgba(31,88,77,.07)}
+.p1 .hero{border-radius:24px;background:linear-gradient(145deg,#1aafb0,#087f83 78%,#076b70);box-shadow:0 16px 34px rgba(8,127,131,.18);padding:24px 20px}
+.p1 .section{border-radius:20px;padding:19px;margin-top:16px;background:rgba(255,255,255,.94);border:1px solid #edf1e9;box-shadow:0 8px 24px rgba(36,82,72,.065)}
+.p1 .service{border-radius:15px;background:#f7faf6;border-color:#edf1e9}
+.p1 .service .ico,.p1 .section-icon{background:linear-gradient(145deg,#dff3e9,#c6e9dd);color:#087f83;box-shadow:none}
+.p1 .service:nth-child(3n) .ico{background:linear-gradient(145deg,#ffe8dc,#ffd2bd);color:#bd6347}
+.p1 .contact-row{border-radius:14px;background:#f8faf6;border-color:#edf1e9}
+.p1 .maplinks a{background:#e9f5ef;color:#087f83;border-radius:12px}
+.p1 .dock{bottom:82px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:560px;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;z-index:15}
+.p1 .dock .send-file-trigger{width:100%;min-height:56px;border:0;border-radius:16px;background:linear-gradient(135deg,#ff9b73,#ef704e);color:#fff;font:900 16px 'Picoopic',Tahoma,sans-serif;box-shadow:0 10px 24px rgba(239,112,78,.25);display:flex;align-items:center;justify-content:center;gap:10px}
+.p1 .dock .send-plane-icon{width:22px;height:22px;filter:brightness(0) invert(1)}
+.p1 .dock a.secondary,.p1 .dock .save{display:none!important}
+.sg-bottom-nav{position:fixed;z-index:14;bottom:10px;left:12px;right:12px;min-height:62px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border:1px solid rgba(255,255,255,.9);border-radius:19px;background:rgba(255,255,255,.9);backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(35,75,69,.12)}
+.sg-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:12px;color:#6d817d;min-width:0}
+.sg-bottom-nav a:active{background:#e9f5ef;color:#087f83}
+.sg-bottom-nav span{font-size:21px;line-height:1.2;font-family:Arial,sans-serif}
+.sg-bottom-nav small{font-size:10px;font-weight:800}
+@media(max-width:360px){.p1 main{padding-inline:10px}.p1 .section{padding:15px}.p1 .dock{bottom:80px}.sg-bottom-nav{left:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){.sg-bottom-nav *{transition:none!important}}
+</style>
 </body>
 </html>
