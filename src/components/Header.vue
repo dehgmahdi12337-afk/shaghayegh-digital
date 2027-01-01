@@ -1,7 +1,7 @@
 <template>
 <header id="hd" :class="{sm:isSmall,open:menuOpen}">
   <div class="bar">
-    <a class="logo" :href="brandHref" @click="closeMenu"><i>ش</i><span>چاپ شقایق</span></a>
+    <a class="logo" :href="brandHref" @click="closeMenu" aria-label="چاپ دیجیتال شقایق"><img src="/assets/img/mobile-brand-logo.webp" alt="چاپ دیجیتال شقایق"></a>
     <nav id="site-nav">
       <a v-for="item in navItems" :key="item.href" :href="item.href" @click="closeMenu">{{item.label}}</a>
     </nav>
